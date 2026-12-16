@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $f$ be a capacity function on $T$ and let $L>0$ be a real number such that $f(V)\\geq L$. Then there exists a weighting $p\\in\\mathcal{P}(f,L)$ with the following property: if $x,y\\in V$ satisfy $p(x)>0$ and $L\\,p(y)<f(y)$, then $\\sigma_{p}(x)\\geq\\sigma_{p}(y)$.",
+      "id": "full-claim",
+      "lean_fragment": "def ramseyLemmaTwoFour : Prop :=",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-82405a5f8ac0cd24d97ee2f9bbb6659f2df10369",
+  "reading": {
+    "en": {
+      "contribution": "This ordering lets later candidate sets be chosen from the remaining capacity.",
+      "credit": "Ai, Shi and Yuster state the result and give its context in the cited edition.",
+      "motivation": "This statement isolates the cited step in the account of subdivisions and oriented Ramsey numbers.",
+      "statement": "Given a tournament, vertex capacities in $[0,1]$, and $0<L$ at most the total capacity, there is a probability weighting $p$ that satisfies $Lp(z)\\leq f(z)$ everywhere. A vertex of positive weight has score at least that of every vertex with unused capacity.",
+      "title": "A tournament weighting whose occupied vertices outrank unused capacity"
+    },
+    "zh": {
+      "contribution": "这种得分次序允许从剩余容量中选择后续候选集。",
+      "credit": "Ai、Shi 和 Yuster 在所引版本中给出这一结论及其背景。",
+      "motivation": "形式化该陈述可以单独核查文中有关细分图和有向 Ramsey 数的这一步。",
+      "statement": "设锦标赛的顶点容量属于 $[0,1]$，且 $0<L$ 不超过总容量。存在概率权重 $p$，处处满足 $Lp(z)\\leq f(z)$。每个权重为正的顶点的得分不低于仍有剩余容量的任一顶点。",
+      "title": "已占用顶点得分不低于尚有容量顶点的锦标赛权重"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-060503-69D9-RamseyLemmaTwoFour",
+  "review_scope": {
+    "boundary_cases": "The finite indexing retains zero-size families when the source permits them. Explicit positivity and size hypotheses apply where required by the source.",
+    "correspondence": {
+      "conclusion": "Given a tournament, vertex capacities in $[0,1]$, and $0<L$ at most the total capacity, there is a probability weighting $p$ that satisfies $Lp(z)\\leq f(z)$ everywhere. A vertex of positive weight has score at least that of every vertex with unused capacity.",
+      "correspondence": "The closed declaration at the cited Lean fragment binds each finite domain and then states the displayed conclusion. Finite sums give the weights of sets, and neighborhood predicates are computed from the tournament relation.",
+      "definitions": "Finite sums give the weights of sets, and neighborhood predicates are computed from the tournament relation.",
+      "hypotheses": "Vertex sets are finite, and weights and capacities are real-valued. The ordered tournament, capacity, and candidate conditions are those stated at the cited locator.",
+      "reviewer": "site-review-9sGycFzA44x4cZN5l3RWKRp1MbJS-eS5tpmxav6yHIg",
+      "scope": "The fixed preprint gives the argument in Section 2.2, proof of Lemma 2.4.",
+      "source_statement": "Given a tournament, vertex capacities in $[0,1]$, and $0<L$ at most the total capacity, there is a probability weighting $p$ that satisfies $Lp(z)\\leq f(z)$ everywhere. A vertex of positive weight has score at least that of every vertex with unused capacity."
+    },
+    "dependencies": "Lean finite index types and the pinned Mathlib components named in the file.",
+    "domains": "Vertex sets are finite, and weights and capacities are real-valued. The ordered tournament, capacity, and candidate conditions are those stated at the cited locator.",
+    "nonvacuity": "The declaration ranges over the specified finite objects and any compatible data satisfying the numerical hypotheses.",
+    "preparer": "site-publication-82405a5f8ac0cd24d97ee2f9bbb6659f2df10369",
+    "reviewer": "site-review-9sGycFzA44x4cZN5l3RWKRp1MbJS-eS5tpmxav6yHIg",
+    "source_sha256": "a61b60f35d9a9c0faaf888f798dbf7db0682bfbd198d090fd74bb76d3aa534cc",
+    "target_digest": "ab4cbaa7cce4bd965ac765460e04bb488e7b079067a71b2973cf94693ddd0b01"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jiangdong Ai",
+      "Yongtang Shi",
+      "Raphael Yuster"
+    ],
+    "locator": "Section 2.2, Lemma 2.4",
+    "path": "README.md",
+    "prior_credit": "Ai, Shi and Yuster state the result and give its context in the cited edition.",
+    "revision": "82405a5f8ac0cd24d97ee2f9bbb6659f2df10369",
+    "sha256": "a61b60f35d9a9c0faaf888f798dbf7db0682bfbd198d090fd74bb76d3aa534cc"
+  },
+  "source_digest": "a61b60f35d9a9c0faaf888f798dbf7db0682bfbd198d090fd74bb76d3aa534cc",
+  "sources": {
+    "README.md": {
+      "sha256": "a61b60f35d9a9c0faaf888f798dbf7db0682bfbd198d090fd74bb76d3aa534cc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Convex.Hull\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Data.Fintype.BigOperators\n\ndef ramseyIsTournament {N : ℕ} (orient : Fin N → Fin N → Prop) : Prop :=\n  (∀ a, ¬ orient a a) ∧ (∀ a b, a ≠ b → (orient a b ↔ ¬ orient b a))\n\ndef ramseyWeighting {N : ℕ} (p : Fin N → ℝ) : Prop :=\n  (∀ z, 0 ≤ p z ∧ p z ≤ 1) ∧ Finset.univ.sum p = 1\n\nnoncomputable def ramseyWeightOf {N : ℕ} (p : Fin N → ℝ) (V : Fin N → Prop) : ℝ := by\n  classical\n  exact (Finset.univ.filter V).sum p\n\nnoncomputable def ramseyScore {N : ℕ} (T : Fin N → Fin N → Prop)\n    (p : Fin N → ℝ) (x : Fin N) : ℝ :=\n  ramseyWeightOf p (T x) - ramseyWeightOf p (fun z => T z x)\n\nnoncomputable def ramseyDistance {N : ℕ} (T : Fin N → Fin N → Prop)\n    (p : Fin N → ℝ) (x y : Fin N) : ℝ :=\n  ramseyWeightOf p (fun z => (T x z ∧ ¬ T y z) ∨ (T y z ∧ ¬ T x z))\n\nnoncomputable def ramseyBall {N : ℕ} (T : Fin N → Fin N → Prop)\n    (p : Fin N → ℝ) (y : Fin N) (radius : ℝ) : Finset (Fin N) := by\n  classical\n  exact Finset.univ.filter fun x => ramseyDistance T p x y ≤ radius\n\ndef ramseyLemmaTwoOne : Prop :=\n  ∀ (N : ℕ) (T : Fin N → Fin N → Prop), ramseyIsTournament T →\n    ∀ (L : ℝ), 0 < L → ∀ p : Fin N → ℝ, ramseyWeighting p →\n      (∀ z, p z ≤ 1 / L) → ∀ y radius, 0 ≤ radius →\n        (ramseyBall T p y radius).sum p ≤ 4 * radius + 2 / L\n\ndef ramseyLemmaTwoTwo : Prop :=\n  ∀ (N : ℕ) (T : Fin N → Fin N → Prop), ramseyIsTournament T →\n    ∀ (L : ℝ), 0 < L → ∀ p : Fin N → ℝ, ramseyWeighting p →\n      (∀ z, p z ≤ 1 / L) → ∀ x y, x ≠ y →\n        ramseyScore T p y ≤ ramseyScore T p x →\n        ramseyDistance T p x y ≤ 2 * ramseyWeightOf p (fun z => T x z ∧ T z y) + 2 / L\n\ndef ramseyLemmaTwoThree : Prop :=\n  ∀ (N : ℕ) (M : Fin N → Fin N → ℝ), (∀ x y, M x y = -M y x) →\n    ∀ S : Set (Fin N → ℝ), S.Finite → S.Nonempty →\n      ∃ p ∈ convexHull ℝ S, ∀ q ∈ convexHull ℝ S,\n        Finset.univ.sum (fun x => Finset.univ.sum (fun y => q x * M x y * p y)) ≤ 0\n\ndef ramseyLemmaTwoFour : Prop :=\n  ∀ (N : ℕ) (T : Fin N → Fin N → Prop), ramseyIsTournament T →\n    ∀ f : Fin N → ℝ, (∀ z, 0 ≤ f z ∧ f z ≤ 1) →\n      ∀ L : ℝ, 0 < L → L ≤ Finset.univ.sum f →\n        ∃ p : Fin N → ℝ, ramseyWeighting p ∧ (∀ z, L * p z ≤ f z) ∧\n          ∀ x y, 0 < p x → L * p y < f y → ramseyScore T p y ≤ ramseyScore T p x\n\ndef ramseyScattered {N : ℕ} (T : Fin N → Fin N → Prop)\n    (p : Fin N → ℝ) (L : ℝ) (S : Finset (Fin N)) : Prop :=\n  ∀ (y : Fin N) (t : ℕ), (S ∩ ramseyBall T p y ((t : ℝ) / L)).card ≤ t + 1\n\ndef ramseyLemmaThreeTwo : Prop :=\n  ∀ (N : ℕ) (T : Fin N → Fin N → Prop), ramseyIsTournament T →\n    ∀ h : ℕ, 0 < h → ∀ p : Fin N → ℝ, ramseyWeighting p →\n      (∀ z, p z ≤ 1 / (12 * (h : ℝ))) →\n        ∃ S : Finset (Fin N), S.card = h ∧ (∀ z ∈ S, 0 < p z) ∧\n          ramseyScattered T p (12 * (h : ℝ)) S\n\ndef ramseyLemmaThreeThree : Prop :=\n  ∀ (N n : ℕ) (T : Fin N → Fin N → Prop), ramseyIsTournament T →\n    ∀ h : Fin n → ℕ, (∀ i, 0 < h i) → 13 * Finset.univ.sum h ≤ N →\n      ∃ (p : Fin n → Fin N → ℝ) (S : Fin n → Finset (Fin N)),\n        (∀ i, ramseyWeighting (p i) ∧ (S i).card = h i ∧ (∀ z ∈ S i, 0 < p i z)) ∧\n        (∀ i j, i ≠ j → Disjoint (S i) (S j)) ∧\n        (∀ z, Finset.univ.sum (fun i => 12 * (h i : ℝ) * p i z) ≤ 1) ∧\n        (∀ i j, i < j → ∀ x ∈ S i, ∀ y ∈ S j, ramseyScore T (p i) y ≤ ramseyScore T (p i) x) ∧\n        (∀ i, ramseyScattered T (p i) (12 * (h i : ℝ)) (S i))\n\ndef ramseyCandidateSlots {n m N : ℕ} (src dst : Fin m → Fin n)\n    (C : Fin n → Finset (Fin N)) (i : Fin n) : Finset (Fin m × Fin N) :=\n  Finset.univ.filter fun a => src a.1 = i ∧ a.2 ∈ C (dst a.1)\n\ndef ramseyCandidateGood {m N : ℕ} (T : Fin N → Fin N → Prop)\n    (p : Fin N → ℝ) (L : ℝ) (Y : Finset (Fin m × Fin N)) (x : Fin N) : Prop :=\n  ∀ F ⊆ Y, (F.card : ℝ) ≤ L / 4 *\n    ramseyWeightOf p (fun z => ∃ a ∈ F, T x z ∧ T z a.2)\n\nnoncomputable def ramseyBadCandidates {m N : ℕ} (T : Fin N → Fin N → Prop)\n    (p : Fin N → ℝ) (L : ℝ) (Y : Finset (Fin m × Fin N)) (S : Finset (Fin N)) :\n    Finset (Fin N) := by\n  classical\n  exact S.filter fun x => ¬ ramseyCandidateGood T p L Y x\n\ndef ramseyClaimFourOne : Prop :=\n  ∀ (n m N : ℕ) (T : Fin N → Fin N → Prop), ramseyIsTournament T →\n    ∀ (src dst : Fin m → Fin n), (∀ arc, src arc < dst arc) →\n      ∀ (i : Fin n) (S : Finset (Fin N)) (C : Fin n → Finset (Fin N))\n        (p : Fin N → ℝ),\n        (∀ j, i < j → (C j).card = 2 ∧ Disjoint S (C j)) →\n        ramseyWeighting p →\n        let r := (Finset.univ.filter (fun a => src a = i)).card\n        let L := 12 * ((42 * r + 2 : ℕ) : ℝ)\n        S.card = 42 * r + 2 →\n        (∀ z, p z ≤ 1 / L) →\n        ramseyScattered T p L S →\n        (∀ j, i < j → ∀ x ∈ S, ∀ y ∈ C j, ramseyScore T p y ≤ ramseyScore T p x) →\n        (ramseyBadCandidates T p L (ramseyCandidateSlots src dst C i) S).card ≤ 42 * r\n\nnoncomputable def ramseyHallFixtures {n m N : ℕ} (src dst : Fin m → Fin n)\n    (C : Fin n → Finset (Fin N)) : Finset (Sum (Fin n) (Fin m × Fin N × Fin N)) := by\n  classical\n  exact Finset.univ.filter fun w =>\n    match w with\n    | Sum.inl _ => True\n    | Sum.inr (a, x, y) => x ∈ C (src a) ∧ y ∈ C (dst a)\n\ndef ramseyHallNeighbor {n m N : ℕ} (T : Fin N → Fin N → Prop)\n    (C : Fin n → Finset (Fin N)) (w : Sum (Fin n) (Fin m × Fin N × Fin N))\n    (z : Fin N) : Prop :=\n  match w with\n  | Sum.inl i => z ∈ C i\n  | Sum.inr (_, x, y) => T x z ∧ T z y\n\nnoncomputable def ramseyHallNeighborhood {n m N : ℕ} (T : Fin N → Fin N → Prop)\n    (C : Fin n → Finset (Fin N)) (Q : Finset (Sum (Fin n) (Fin m × Fin N × Fin N))) :\n    Finset (Fin N) := by\n  classical\n  exact Finset.univ.filter fun z => ∃ w ∈ Q, ramseyHallNeighbor T C w z\n\ndef ramseyClaimFourTwo : Prop :=\n  ∀ (n m N : ℕ) (T : Fin N → Fin N → Prop), ramseyIsTournament T →\n    ∀ (src dst : Fin m → Fin n), (∀ arc, src arc < dst arc) →\n      ∀ (C : Fin n → Finset (Fin N)) (p : Fin n → Fin N → ℝ),\n        (∀ i, (C i).card = 2 ∧ ramseyWeighting (p i)) →\n        (∀ i j, i ≠ j → Disjoint (C i) (C j)) →\n        let L := fun i => 12 * ((42 * (Finset.univ.filter (fun a => src a = i)).card + 2 : ℕ) : ℝ)\n        (∀ z, Finset.univ.sum (fun i => L i * p i z) ≤ 1) →\n        (∀ i, ∀ x ∈ C i, ramseyCandidateGood T (p i) (L i)\n          (ramseyCandidateSlots src dst C i) x) →\n        ∀ Q ⊆ ramseyHallFixtures src dst C, Q.card ≤ (ramseyHallNeighborhood T C Q).card\n\ndef wishpool_target_prop : Prop := ramseyLemmaTwoFour\n",
+    "state": "preparing",
+    "target_digest": "ab4cbaa7cce4bd965ac765460e04bb488e7b079067a71b2973cf94693ddd0b01"
+  },
+  "target_id": "proposition"
+}
