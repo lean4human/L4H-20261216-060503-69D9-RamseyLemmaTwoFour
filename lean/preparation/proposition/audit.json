@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "总容量恰等于 L 时仍要求可行性，分数蕴含式可以无适用点对。",
+      "clause": "full-claim",
+      "conclusion": "只在正质量点与未饱和点之间要求分数不等式。",
+      "definitions": "可行域由概率权重和逐点的缩放上限定义。",
+      "dependencies": "顶点评分使用所选权重，未引入额外优化前提。",
+      "hypotheses": "容量在闭单位区间，L 正且不超过容量和。",
+      "nonvacuity": "两点容量均一，L 取一，则把质量给胜点满足条件。",
+      "quantifiers": "在每个容量函数和许可尺度下选一个对所有点对同时有效的权重。",
+      "scope_and_credit": "Ai、Shi、Yuster 引理 2.4 的容量版结论。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "51744b1067d3ead8c966a692c56c200222e76b64e101d2fbb4918b336a85c0f6",
+  "repository": "lean4human/L4H-20261216-060503-69D9-RamseyLemmaTwoFour",
+  "reviewer_operation": "site-review-9sGycFzA44x4cZN5l3RWKRp1MbJS-eS5tpmxav6yHIg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第 6 页引理 2.4 的转移论证只要求出让点正质量和接收点有严格余量。 鞍点引理给双线性界，仍需构造移动质量的合法策略才能推出逐点分数次序。",
+  "source_digest": "a61b60f35d9a9c0faaf888f798dbf7db0682bfbd198d090fd74bb76d3aa534cc",
+  "target_id": "proposition"
+}
