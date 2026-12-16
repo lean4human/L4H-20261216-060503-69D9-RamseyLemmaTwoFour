@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-060503-69D9-RamseyLemmaTwoFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "ab4cbaa7cce4bd965ac765460e04bb488e7b079067a71b2973cf94693ddd0b01",
+      "source": {
+        "revision": "82405a5f8ac0cd24d97ee2f9bbb6659f2df10369",
+        "path": "README.md",
+        "sha256": "a61b60f35d9a9c0faaf888f798dbf7db0682bfbd198d090fd74bb76d3aa534cc",
+        "authors": [
+          "Jiangdong Ai",
+          "Yongtang Shi",
+          "Raphael Yuster"
+        ],
+        "locator": "Section 2.2, Lemma 2.4",
+        "prior_credit": "Ai, Shi and Yuster state the result and give its context in the cited edition."
+      },
+      "reading": {
+        "en": {
+          "statement": "Given a tournament, vertex capacities in $[0,1]$, and $0<L$ at most the total capacity, there is a probability weighting $p$ that satisfies $Lp(z)\\leq f(z)$ everywhere. A vertex of positive weight has score at least that of every vertex with unused capacity.",
+          "title": "A tournament weighting whose occupied vertices outrank unused capacity",
+          "value": "This ordering lets later candidate sets be chosen from the remaining capacity."
+        },
+        "zh": {
+          "statement": "设锦标赛的顶点容量属于 $[0,1]$，且 $0<L$ 不超过总容量。存在概率权重 $p$，处处满足 $Lp(z)\\leq f(z)$。每个权重为正的顶点的得分不低于仍有剩余容量的任一顶点。",
+          "title": "已占用顶点得分不低于尚有容量顶点的锦标赛权重",
+          "value": "这种得分次序允许从剩余容量中选择后续候选集。"
+        }
+      }
+    }
+  }
 }
